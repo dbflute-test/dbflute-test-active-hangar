@@ -260,7 +260,10 @@ map:{
             ; $$SrcDir$$/data/common/xls/*.xls = $$DestDir$$/data/common/xls
             # already use tsv at hangar 
             #; $$SrcDir$$/data/ut/xls/*.xls = $$DestDir$$/data/ut/xls
-            ; $$DestDir$$/zone_arrange/copy_source/*.sql = $$DestDir$$/replace-schema-9610-whitebox-zone-arrange.sql
+            ; $$DestDir$$/zone_arrange/copy_source_one/*.sql = $$DestDir$$/replace-schema-9610-whitebox-zone-arrange.sql
+
+            # directory copy @since 1.3.1-patch
+            ; $$DestDir$$/zone_arrange/copy_source_whole = $$DestDir$$/zone_arrange/copy_destination/dest_whole df:clean
         }
         ; filterText = map:{
             # test of replaceLinely, reservation word column pattern
