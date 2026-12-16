@@ -22,9 +22,46 @@ package org.docksidestage.hangar.dbflute.exentity;
  * This class is NOT overrided when re-generating.
  * </p>
  * @author DBFlute(AutoGenerator)
+ * @author jflute
  */
 public class MemberAddress extends org.docksidestage.hangar.dbflute.bsentity.BsMemberAddress {
 
     /** Serial version UID. (Default) */
     private static final long serialVersionUID = 1L;
+
+    // ===================================================================================
+    //                                                                  ManualGearedCipher
+    //                                                                  ==================
+    private static boolean _addressEncrypted;
+
+    public static void enableAddressEncrypted() {
+        _addressEncrypted = true;
+    }
+
+    public static void disableAddressEncrypted() {
+        _addressEncrypted = false;
+    }
+
+    @Override
+    public String getAddress() {
+        String address = super.getAddress();
+        if (_addressEncrypted) {
+            if (address.equals("sea_ango")) {
+                return "land_futsuu";
+            } else {
+                return address;
+            }
+        } else {
+            return address;
+        }
+    }
+
+    @Override
+    public void setAddress(String address) {
+        if (_addressEncrypted) {
+            super.setAddress("sea_ango");
+        } else {
+            super.setAddress(address);
+        }
+    }
 }
