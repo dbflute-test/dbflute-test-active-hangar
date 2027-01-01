@@ -157,7 +157,8 @@ public class WxDiffworldTest extends PlainTestCase {
         assertNotNull(firstMap.get("diffAuthor"));
 
         // if failed here, confirm your git command environment
-        assertNotNull("diffGitBranch not found: firstMap=" + firstMap, firstMap.get("diffGitBranch"));
+        Object diffGitBranch = firstMap.get("diffGitBranch");
+        assertNotNull("diffGitBranch not found: firstMap=" + firstMap, diffGitBranch);
     }
 
     private void doCheckSchemaSyncCheckTableDiff(Map<String, Object> firstMap) {
